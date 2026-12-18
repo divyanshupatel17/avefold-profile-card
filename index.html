@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Divyanshu Patel, Full-Stack & AI Software Engineer. Web apps, API integrations, and ideas brought to life.">
+  <meta name="color-scheme" content="dark light">
+  <title>Divyanshu Patel · Software Engineer</title>
+  <script>
+    // Run before styles or visible content to avoid a flash of the wrong theme.
+    (() => {
+      let saved;
+      try { saved = localStorage.getItem('profile-theme'); } catch (_) {}
+      const theme = saved === 'light' || saved === 'dark'
+        ? saved : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = theme;
+      document.documentElement.style.colorScheme = theme;
+    })();
+  </script>
+  <style>
+    :root {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    html[data-theme="light"] {
+      color-scheme: light;
+      --page: #e9e5dd;
+      --paper: #faf7ef;
+      --ink: #292722;
+      --muted: #625e55;
+      --line: #cdc7bb;
+      --fold: #e0dacd;
+      --hover: #eee9df;
+      --accent: #0b7a6b;
+      --on-accent: #ffffff;
+    }
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #171613;
+      --paper: #22211d;
+      --ink: #f0ece2;
+      --muted: #bcb6a9;
+      --line: #514c42;
+      --fold: #3d3931;
+      --hover: #302d27;
+      --accent: #3ec9b0;
+      --on-accent: #17251f;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background-color: var(--page); color: var(--ink); }
+    button { font: inherit; cursor: pointer; }
+    button, a { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+    a { color: var(--ink); }
+    svg { display: block; flex-shrink: 0; }
+    button:focus-visible, a:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 5px;
+    }
+    button, a {
+      transition: color 150ms ease, background-color 150ms ease;
+    }
+    /* Capture the final colours for the wipe instead of a partial colour fade. */
+    [data-theme-changing] button, [data-theme-changing] a,
+    [data-theme-changing] .theme-icon svg { transition: none; }
+    ::view-transition { pointer-events: none; }
+    ::view-transition-group(root), ::view-transition-group(theme-icon) { animation: none; }
+    ::view-transition-image-pair(root) { isolation: auto; }
+    ::view-transition-old(root), ::view-transition-new(root) {
+      animation: none;
+      mix-blend-mode: normal;
+    }
+    ::view-transition-old(root) { z-index: 1; }
+    ::view-transition-new(root) { z-index: 2; }
+    ::view-transition-group(theme-icon) { z-index: 3; }
+    ::view-transition-old(theme-icon) {
+      mix-blend-mode: normal;
+      animation: icon-out 200ms ease-out both;
+    }
+    ::view-transition-new(theme-icon) {
+      mix-blend-mode: normal;
+      animation: icon-in 200ms ease-out both;
+    }
+    @keyframes icon-out {
+      from { opacity: 1; transform: rotate(0deg); }
+      to { opacity: 0; transform: rotate(90deg); }
+    }
+    @keyframes icon-in {
+      from { opacity: 0; transform: rotate(-90deg); }
+      to { opacity: 1; transform: rotate(0deg); }
+    }
+
+    main {
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: clamp(20px, 5vw, 64px) 16px;
+    }
+    .profile {
+      position: relative;
+      width: min(100%, 840px);
+      min-width: 0;
+      padding: clamp(24px, 5vw, 44px);
+      border: 1px solid var(--line);
+      background-color: var(--paper);
+      color: var(--ink);
+    }
+    /* Two flat triangles cut away the corner and show the paper's folded edge.
+       Only the decoration is clipped, so keyboard focus rings remain visible. */
+    .profile::before, .profile::after {
+      content: "";
+      position: absolute;
+      top: -1px;
+      right: -1px;
+      width: 28px;
+      height: 28px;
+      pointer-events: none;
+      transition: width 200ms ease-out, height 200ms ease-out;
+    }
+    .profile::before {
+      background-color: var(--page);
+      clip-path: polygon(0 0, 100% 0, 100% 100%);
+    }
+    .profile::after {
+      background-color: var(--fold);
+      border-left: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      clip-path: polygon(0 0, 0 100%, 100% 100%);
+    }
+    .card-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 28px; }
+    .monogram {
+      display: grid;
+      place-items: center;
+      width: 56px;
+      height: 56px;
+      flex-shrink: 0;
+      border: 1px solid currentColor;
+      border-radius: 50%;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: .04em;
+    }
+    .theme-toggle {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 8px;
+      border: 0;
+      border-radius: 2px;
+      background-color: transparent;
+      color: var(--muted);
+      font-size: .8125rem;
+      white-space: nowrap;
+    }
+    .theme-icon { display: grid; width: 17px; height: 17px; flex-shrink: 0; view-transition-name: theme-icon; }
+    .theme-icon svg { grid-area: 1 / 1; transition: opacity 200ms ease-out, transform 200ms ease-out; }
+    .theme-toggle .sun { opacity: 1; transform: rotate(0deg); }
+    .theme-toggle .moon { opacity: 0; transform: rotate(-90deg); }
+    [data-theme="light"] .theme-toggle .sun { opacity: 0; transform: rotate(90deg); }
+    [data-theme="light"] .theme-toggle .moon { opacity: 1; transform: rotate(0deg); }
+    .card-body { display: grid; gap: 28px; }
+    .identity { min-width: 0; }
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 5vw, 2.5rem);
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -.035em;
+      text-wrap: balance;
+      overflow-wrap: anywhere;
+    }
+    .role { margin: 12px 0 0; font-size: .9375rem; font-weight: 500; line-height: 1.6; }
+    .bio { max-width: 35ch; margin: 20px 0 0; color: var(--muted); font-size: .9375rem; line-height: 1.7; }
+    .skills { list-style: none; margin: 0; padding: 0; }
+    .skills li { padding: 14px 0; border-top: 1px solid var(--line); }
+    .skill-name { display: block; font-size: .875rem; font-weight: 600; line-height: 1.5; }
+    .skill-proof { display: block; margin-top: 4px; color: var(--muted); font-size: .8125rem; line-height: 1.65; }
+    .connections { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
+    .links { display: flex; flex: 1 1 100%; flex-wrap: wrap; min-width: 0; gap: 12px 24px; list-style: none; padding: 0; margin: 0; }
+    .links li { flex: 1 1 auto; min-width: 0; }
+    .social-link { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; border-radius: 2px; font-size: .875rem; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+    .social-link > .arrow { color: var(--muted); }
+    .save-contact {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 1 1 100%;
+      gap: 10px;
+      min-width: 152px;
+      min-height: 48px;
+      padding: 12px 20px;
+      border: 0;
+      border-radius: 2px;
+      background-color: var(--accent);
+      color: var(--on-accent);
+      font-size: .875rem;
+      font-weight: 600;
+    }
+    .save-contact .check-icon { display: none; }
+    .save-contact[data-saved] .download-icon { display: none; }
+    .save-contact[data-saved] .check-icon { display: block; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+    @media (min-width: 700px) {
+      .card-top { margin-bottom: 36px; }
+      .card-body { grid-template-columns: 1fr 1fr; gap: 48px; }
+      .skills li:first-child { padding-top: 0; border-top: 0; }
+      .skills li:last-child { padding-bottom: 0; }
+      .links { flex: 1 1 auto; }
+      .links li { flex: initial; }
+      .social-link { padding-inline: 4px; }
+      .save-contact { flex: 0 0 auto; }
+      .connections { margin-top: 32px; padding-top: 24px; }
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .theme-toggle:hover, .social-link:hover { background-color: var(--hover); color: var(--ink); }
+      .save-contact:hover { background-color: var(--ink); color: var(--paper); }
+    }
+    @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+      .profile:hover::before, .profile:hover::after { width: 40px; height: 40px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .profile::before, .profile::after, button, a, .theme-icon svg { transition: none; }
+      ::view-transition-old(theme-icon), ::view-transition-new(theme-icon) { animation: none; }
+    }
+    @media (forced-colors: active) {
+      .profile::before, .profile::after { display: none; }
+      .save-contact { border: 1px solid ButtonText; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+      <article class="profile" aria-labelledby="profile-name">
+        <div class="card-top">
+          <div class="monogram" aria-hidden="true">DP</div>
+          <button class="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="true">
+            <span class="theme-icon" aria-hidden="true">
+            <svg class="sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+            <svg class="moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13.2A9 9 0 0 1 10.8 3.1a9 9 0 1 0 10.1 10.1Z"/></svg>
+            </span>
+            <span class="theme-label">Light mode</span>
+          </button>
+        </div>
+        <div class="card-body">
+          <div class="identity">
+            <h1 id="profile-name">Divyanshu Patel</h1>
+            <p class="role">Full-Stack &amp; AI Software Engineer</p>
+            <p class="bio">I turn product requirements into working web apps and API integrations.</p>
+          </div>
+          <ul class="skills" aria-label="Skills and experience">
+            <li><strong class="skill-name">React &amp; Next.js</strong><span class="skill-proof">Postmochi's web app, 160+ Vitest and Playwright test files</span></li>
+            <li><strong class="skill-name">Node.js &amp; TypeScript APIs</strong><span class="skill-proof">Hono on Cloudflare Workers, 8 platform integrations</span></li>
+            <li><strong class="skill-name">Python</strong><span class="skill-proof">Graph neural network routing research at ISRO</span></li>
+          </ul>
+        </div>
+        <div class="connections">
+          <ul class="links" aria-label="Find me online">
+            <li><a class="social-link" href="https://github.com/divyanshupatel17" target="_blank" rel="noopener noreferrer">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.5-.28-5.12-1.25-5.12-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.09 1.15A10.77 10.77 0 0 1 12 6.16c.96 0 1.92.13 2.82.38 2.15-1.45 3.09-1.15 3.09-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.63 5.28-5.14 5.56.4.35.76 1.03.76 2.08v3.1c0 .3.2.65.77.54A11.25 11.25 0 0 0 12 .75Z"/></svg>
+              <span>GitHub<span class="sr-only"> (opens in a new tab)</span></span>
+              <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </a></li>
+            <li><a class="social-link" href="https://divyanshupatel.com" target="_blank" rel="noopener noreferrer">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+              <span>Portfolio<span class="sr-only"> (opens in a new tab)</span></span>
+              <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </a></li>
+          </ul>
+          <button class="save-contact" type="button">
+            <svg class="download-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4"/></svg>
+            <svg class="check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+            <span class="save-label">Save contact</span>
+          </button>
+        </div>
+        <p class="sr-only" id="contact-status" role="status" aria-live="polite"></p>
+      </article>
+  </main>
+  <script>
+    (() => {
+      'use strict';
+      const root = document.documentElement;
+      const toggle = document.querySelector('.theme-toggle');
+      const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+      const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+      let desiredTheme = root.dataset.theme;
+      let activeTransition = null;
+      let themeRequest = 0;
+      let hasThemeChoice = false;
+      try { hasThemeChoice = ['light', 'dark'].includes(localStorage.getItem('profile-theme')); } catch (_) {}
+
+      function syncThemeButton() {
+        const dark = root.dataset.theme === 'dark';
+        toggle.setAttribute('aria-pressed', String(dark));
+        toggle.setAttribute('aria-label', `Switch to ${dark ? 'light' : 'dark'} theme`);
+        toggle.querySelector('.theme-label').textContent = dark ? 'Light mode' : 'Dark mode';
+      }
+      function setTheme(theme) {
+        root.dataset.theme = theme;
+        root.style.colorScheme = theme;
+        syncThemeButton();
+      }
+      function changeTheme(theme) {
+        desiredTheme = theme;
+        const request = ++themeRequest;
+        activeTransition?.skipTransition();
+        activeTransition = null;
+        root.dataset.themeChanging = '';
+        let reveal;
+        const update = () => { if (request === themeRequest) setTheme(theme); };
+        const finish = () => {
+          reveal?.cancel();
+          if (request !== themeRequest) return;
+          // Commit the new colours before restoring hover transitions.
+          getComputedStyle(toggle).color;
+          delete root.dataset.themeChanging;
+          activeTransition = null;
+        };
+        if (typeof document.startViewTransition !== 'function' || reducedMotion.matches) {
+          update();
+          finish();
+          return;
+        }
+        try {
+          const transition = document.startViewTransition(update);
+          activeTransition = transition;
+          transition.ready.then(() => {
+            if (request !== themeRequest || reducedMotion.matches) {
+              transition.skipTransition();
+              return;
+            }
+            reveal = root.animate({
+              clipPath: [theme === 'light' ? 'inset(100% 0 0 0)' : 'inset(0 0 100% 0)', 'inset(0 0 0 0)']
+            }, {
+              duration: 450,
+              easing: 'ease-out',
+              fill: 'both',
+              pseudoElement: '::view-transition-new(root)'
+            });
+          }).catch(() => transition.skipTransition());
+          transition.finished.then(finish, finish);
+        } catch (_) {
+          update();
+          finish();
+        }
+      }
+      syncThemeButton();
+      toggle.addEventListener('click', () => {
+        const theme = desiredTheme === 'dark' ? 'light' : 'dark';
+        hasThemeChoice = true;
+        try { localStorage.setItem('profile-theme', theme); } catch (_) {}
+        changeTheme(theme);
+      });
+      systemTheme.addEventListener('change', event => {
+        if (!hasThemeChoice) changeTheme(event.matches ? 'dark' : 'light');
+      });
+      reducedMotion.addEventListener('change', event => {
+        if (event.matches) activeTransition?.skipTransition();
+      });
+
+      const saveButton = document.querySelector('.save-contact');
+      const saveLabel = saveButton.querySelector('.save-label');
+      const contactStatus = document.querySelector('#contact-status');
+      let savedTimer;
+      saveButton.addEventListener('click', () => {
+        // vCard 3.0 uses CRLF line endings. No phone or email is included.
+        const vcard = [
+          'BEGIN:VCARD',
+          'VERSION:3.0',
+          'N:Patel;Divyanshu;;;',
+          'FN:Divyanshu Patel',
+          'TITLE:Full-Stack & AI Software Engineer',
+          'URL:https://github.com/divyanshupatel17',
+          'URL:https://divyanshupatel.com',
+          'END:VCARD',
+          ''
+        ].join('\r\n');
+        const url = URL.createObjectURL(new Blob([vcard], { type: 'text/vcard;charset=utf-8' }));
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'divyanshu-patel.vcf';
+        document.body.append(link);
+        link.click();
+        link.remove();
+        // Give browsers time to consume the Blob before releasing it.
+        setTimeout(() => URL.revokeObjectURL(url), 10000);
+        clearTimeout(savedTimer);
+        saveButton.dataset.saved = '';
+        saveLabel.textContent = 'Saved';
+        contactStatus.replaceChildren(document.createTextNode('Contact download started.'));
+        savedTimer = setTimeout(() => {
+          delete saveButton.dataset.saved;
+          saveLabel.textContent = 'Save contact';
+          contactStatus.textContent = '';
+        }, 2000);
+      });
+
+    })();
+  </script>
+</body>
+</html>
