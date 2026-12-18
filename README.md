@@ -7,6 +7,10 @@ A responsive personal profile card with a light/dark theme switch and a download
 ![Light theme](preview-light.png)
 ![Dark theme](preview-dark.png)
 
+Theme switch (light wipes up, dark wipes down):
+
+![Theme switch](theme-switch.gif)
+
 ## What it does
 
 | Requirement | In this project |
